@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÖMER HOCA - Üçgenin Yardımcı Elemanları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0b1e;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent-green: #00ff88;
+            --accent-red: #ff4d4d;
+            --accent-blue: #00d4ff;
+            --text-color: #e0e0e0;
+            --header-font: 'Outfit', sans-serif;
+            --disabled-color: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--header-font);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 212, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 136, 0.05) 0%, transparent 20%);
+        }
+
+        .logo-container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease-out;
+            padding: 0 1rem;
+        }
+
+        .header-left, .header-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            min-width: 150px;
+        }
+
+        .header-right {
+            justify-content: flex-end;
+            gap: 1.5rem;
+        }
+
+        .home-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 8px 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            background: rgba(255,255,255,0.02);
+            transition: all 0.3s ease;
+        }
+
+        .home-btn:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+            transform: translateY(-2px);
+            color: var(--accent-blue);
+        }
+
+        .social-icon {
+            width: 28px !important;
+            height: 28px !important;
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            transition: all 0.3s ease;
+        }
+
+        .social-link {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            text-decoration: none;
+        }
+
+        .social-link:hover .icon-yt { fill: #ff0000 !important; filter: drop-shadow(0 0 10px #ff0000); }
+        .social-link:hover .icon-ig { fill: #e4405f !important; filter: drop-shadow(0 0 10px #e4405f); }
+
+        .header-logo {
+            max-height: 60px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.1));
+            mix-blend-mode: screen;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+            font-weight: 300;
+            text-align: center;
+        }
+
+        .main-workflow {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .step-container {
+            width: 100%;
+            text-align: center;
+        }
+
+        .step-title {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            color: var(--accent-blue);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            background: transparent;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 0.7rem 1.3rem;
+            border-radius: 50px;
+            font-family: var(--header-font);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover:not(:disabled) {
+            background: var(--accent-blue);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent-blue);
+        }
+
+        button.active {
+            background: var(--accent-blue);
+            color: var(--bg-color);
+        }
+
+        button:disabled {
+            border-color: var(--disabled-color);
+            color: var(--disabled-color);
+            cursor: not-allowed;
+        }
+
+        .display-area {
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .display-area::before {
+            content: "Lütfen bir üçgen seçin";
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.3;
+            font-weight: 300;
+            display: var(--placeholder-display, block);
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+            display: var(--svg-display, none);
+        }
+
+        .triangle-shape {
+            fill: rgba(255, 255, 255, 0.05);
+            stroke: #fff;
+            stroke-width: 2.5;
+            stroke-linejoin: round;
+        }
+
+        .aux-line {
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 2.8s forwards ease-in-out;
+        }
+
+        .aux-line.median { stroke: var(--accent-green); filter: drop-shadow(0 0 10px var(--accent-green)); }
+        .aux-line.altitude { stroke: var(--accent-red); filter: drop-shadow(0 0 10px var(--accent-red)); }
+        .aux-line.bisector { stroke: var(--accent-blue); filter: drop-shadow(0 0 10px var(--accent-blue)); }
+
+        .extension-line {
+            stroke: #666;
+            stroke-width: 1.5;
+            stroke-dasharray: 5,5;
+        }
+
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #info-box {
+            width: 100%;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 1rem;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-text {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Label and Marker Styles */
+        .label-text {
+            fill: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            pointer-events: none;
+        }
+        /* Marker Styles */
+        .congruence-marker, .angle-marker {
+            stroke: var(--accent-green);
+            stroke-width: 2;
+            stroke-linecap: round;
+            fill: none;
+            opacity: 0;
+            animation: markerFadeIn 0.8s forwards ease-out 0.5s;
+            filter: drop-shadow(0 0 5px var(--accent-green));
+        }
+        .angle-marker.bisector-style {
+            stroke: var(--accent-blue);
+            filter: drop-shadow(0 0 5px var(--accent-blue));
+        }
+        .angle-dot {
+            fill: var(--accent-blue);
+            opacity: 0;
+            animation: markerFadeIn 0.8s forwards ease-out 0.5s;
+        }
+
+        .right-angle {
+            fill: none;
+            stroke: var(--accent-red);
+            stroke-width: 1.2;
+            opacity: 0;
+            animation: markerFadeIn 0.8s forwards ease-out 0.5s;
+            filter: drop-shadow(0 0 3px var(--accent-red));
+        }
+        .right-angle-dot {
+            fill: var(--accent-red);
+            opacity: 0;
+            animation: markerFadeIn 0.8s forwards ease-out 0.5s;
+            filter: drop-shadow(0 0 2px var(--accent-red));
+        }
+
+        @keyframes markerFadeIn {
+            to { opacity: 0.9; }
+        }
+
+        /* Folding Simulation Styles */
+        .section-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+            margin: 3rem 0;
+            opacity: 0.5;
+        }
+
+        .folding-layout {
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .folding-layout {
+                flex-direction: column;
+            }
+        }
+
+        .folding-area {
+            flex: 2;
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .slider-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            min-width: 250px;
+            text-align: left;
+        }
+
+        .slider-container {
+            width: 100%;
+            padding: 1rem 0;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            outline: none;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px;
+            height: 28px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--accent-blue), 0 0 5px #fff;
+            border: 2px solid #fff;
+            transition: transform 0.2s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .folding-info {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="logo-container">
+        <div class="header-left">
+            <a href="https://omerhocam.com" class="home-btn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" style="display: block; color: var(--accent-blue);">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Ana Sayfa
+            </a>
+        </div>
+        
+        <img src="./logomm.png" alt="ÖMER HOCA" style="max-height: 90px; object-fit: contain; background: transparent; filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));">
+        
+        <div class="header-right" style="display: flex !important; visibility: visible !important; opacity: 1 !important;">
+            <a href="https://www.youtube.com/@omerhocatv" target="_blank" class="social-link" title="YouTube">
+                <svg class="social-icon icon-yt" viewBox="0 0 24 24" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#ffffff" />
+                </svg>
+            </a>
+            <a href="https://www.instagram.com/omerhoca.tv/?hl=tr" target="_blank" class="social-link" title="Instagram">
+                <svg class="social-icon icon-ig" viewBox="0 0 24 24" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.245 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.332 2.633-1.308 3.608-.975.975-2.242 1.245-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.332-3.608-1.308-.975-.975-1.245-2.242-1.308-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.332-2.633 1.308-3.608.975-.975 2.242-1.245 3.608-1.308 1.266-.058 1.646-.07 4.85-.07M12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4.162 4.162 0 1 1 0-8.324A4.162 4.162 0 0 1 12 16zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" fill="#ffffff" />
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-workflow">
+        <section class="step-container">
+            <h2 class="step-title">1. Adım: Üçgen Türünü Seçin</h2>
+            <div class="btn-group">
+                <button id="btn-acute" onclick="selectTriangle('acute')">Dar Açılı</button>
+                <button id="btn-right" onclick="selectTriangle('right')">Dik Açılı</button>
+                <button id="btn-obtuse" onclick="selectTriangle('obtuse')">Geniş Açılı</button>
+            </div>
+        </section>
+
+        <div class="display-area" id="display-area">
+            <svg id="main-svg" viewBox="0 0 400 350" class="svg-animate">
+                <g id="base-layer"></g> <!-- Triangle -->
+                <g id="drawings-layer"></g> <!-- Aux elements & markers -->
+            </svg>
+        </div>
+
+        <section class="step-container">
+            <h2 class="step-title">2. Adım: Yardımcı Elemanı Seçin</h2>
+            <div class="btn-group">
+                <button class="step2-btn" id="btn-median" onclick="selectElement('median')" disabled>Kenarortay</button>
+                <button class="step2-btn" id="btn-bisector" onclick="selectElement('bisector')" disabled>Açıortay</button>
+                <button class="step2-btn" id="btn-altitude" onclick="selectElement('altitude')" disabled>Yükseklik</button>
+            </div>
+        </section>
+
+        <!-- New Step-by-Step Controls -->
+        <section class="step-container" id="drawing-steps-section" style="margin-top: -1rem;">
+            <div class="btn-group">
+                <button class="step-btn" id="btn-step-1" onclick="drawNextStep(1)" disabled>1. Çizgi</button>
+                <button class="step-btn" id="btn-step-2" onclick="drawNextStep(2)" disabled>2. Çizgi</button>
+                <button class="step-btn" id="btn-step-3" onclick="drawNextStep(3)" disabled>3. Çizgi</button>
+            </div>
+        </section>
+
+        <div id="info-box">
+            <p class="info-text" id="info-text">Başlamak için yukarıdan bir üçgen türü seçin.</p>
+        </div>        <section class="step-container">
+            <h2 class="step-title">3. ADIM: KATLAMA SİMÜLASYONU (İNTERAKTİV)</h2>
+            <div class="subtitle" style="margin-bottom: 1rem; color: #fff; font-weight: 300;">LGS Geometri Standartlarına Uygun Katlama Kuralları</div>
+            
+            <div class="btn-group" style="margin-bottom: 1.5rem;">
+                <button id="btn-fold-altitude" onclick="setFoldingMode('altitude')">Yükseklik Katlaması</button>
+                <button id="btn-fold-bisector" onclick="setFoldingMode('bisector')">Açıortay Katlaması</button>
+                <button id="btn-fold-median" onclick="setFoldingMode('median')">Kenarortay Katlaması</button>
+            </div>
+
+            <div class="folding-layout">
+                <div class="folding-area" id="folding-area">
+                    <!-- Hardcoded SVG for reliable rendering -->
+                    <svg id="fold-svg" viewBox="0 0 400 300" style="width: 100%; height: 100%; overflow: visible; display: block; margin: 0 auto;">
+                        <!-- Reference Triangle (Dashed) -->
+                        <polygon id="bg-triangle" points="150,50 50,250 350,250" fill="transparent" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="5,5" />
+                        <!-- Static Part (Rest of the Paper) -->
+                        <polygon id="static-part-fold" points="150,50 50,250 350,250" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linejoin="round" />
+                        <!-- Moving/Folding Part (Neon Blue) -->
+                        <polygon id="moving-part" points="" fill="rgba(0, 212, 255, 0.4)" stroke="var(--accent-blue)" stroke-width="3" stroke-linejoin="round" />
+                        <!-- Crease line -->
+                        <line id="crease" x1="0" y1="0" x2="0" y2="0" stroke="#ff00ff" stroke-width="3" stroke-dasharray="5,5" style="display: none; filter: drop-shadow(0 0 8px #ff00ff);" />
+                    </svg>
+                </div>
+
+                <div class="slider-panel">
+                    <div class="slider-container">
+                        <input type="range" id="folding-slider" min="0" max="100" value="0" oninput="updateFolding(this.value)">
+                    </div>
+                    <p id="folding-msg" class="folding-info">Lütfen bir katlama modu seçin.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const triangleData = {
+            acute: {
+                points: { A: [200, 30], B: [60, 280], C: [340, 280] },
+                name: "Dar Açılı Üçgen"
+            },
+            right: {
+                points: { A: [70, 30], B: [70, 280], C: [320, 280] },
+                name: "Dik Açılı Üçgen"
+            },
+            obtuse: {
+                points: { A: [50, 70], B: [130, 280], C: [360, 280] },
+                name: "Geniş Açılı Üçgen (B açısı geniş)"
+            }
+        };
+
+        const infoTexts = {
+            median: "Kenarortay: Köşeden karşı kenarın orta noktasına giden çizgilerdir. Üçü tek noktada (ağırlık merkezi) kesişir!",
+            bisector: "Açıortay: Açıları iki eş parçaya bölen çizgilerdir. Üçü tek noktada kesişir!",
+            altitude: "Yükseklik: Üçgenin üç yüksekliği (her kenara ait) dar açılı üçgende içeride, geniş açılı üçgende ise kenar uzantılarıyla dışarıda kesişir!"
+        };
+
+        let currentTriangle = null;
+        let currentElement = null;
+        let preparedSteps = []; 
+        let currentStep = 0;
+
+        function resetSteps() {
+            preparedSteps = [];
+            currentStep = 0;
+            document.querySelectorAll('.step-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('active');
+            });
+        }
+        function selectTriangle(type) {
+            currentTriangle = type;
+            document.querySelectorAll('.btn-group button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + type).classList.add('active');
+            document.querySelectorAll('.step2-btn').forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('active');
+            });
+            
+            const area = document.getElementById('display-area');
+            area.style.setProperty('--placeholder-display', 'none');
+            area.style.setProperty('--svg-display', 'block');
+            
+            const baseLayer = document.getElementById('base-layer');
+            const drawingsLayer = document.getElementById('drawings-layer');
+            baseLayer.innerHTML = '';
+            drawingsLayer.innerHTML = '';
+            resetSteps();
+            
+            const {A, B, C} = triangleData[type].points;
+            
+            const tri = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+            tri.setAttribute("points", `${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}`);
+            tri.setAttribute("class", "triangle-shape");
+            baseLayer.appendChild(tri);
+            
+            document.getElementById('info-text').innerText = triangleData[type].name + " seçildi. Şimdi bir eleman seçerek geometrisini incele.";
+        }
+
+        function createLine(x1, y1, x2, y2, className, isDashed = false) {
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", x1); line.setAttribute("y1", y1);
+            line.setAttribute("x2", x2); line.setAttribute("y2", y2);
+            line.setAttribute("class", isDashed ? "extension-line" : "aux-line " + className);
+            return line;
+        }
+
+        function createRightAngle(H, V, P1, P2) {
+            const size = 10;
+            const dx_alt = V[0] - H[0], dy_alt = V[1] - H[1];
+            const dx_side = P2[0] - P1[0], dy_side = P2[1] - P1[1];
+            const len_alt = Math.sqrt(dx_alt*dx_alt + dy_alt*dy_alt);
+            const len_side = Math.sqrt(dx_side*dx_side + dy_side*dy_side);
+            
+            const ux_alt = dx_alt/len_alt * size, uy_alt = dy_alt/len_alt * size;
+            const ux_side = dx_side/len_side * size, uy_side = dy_side/len_side * size;
+            
+            const h_to_p2_x = P2[0] - H[0], h_to_p2_y = P2[1] - H[1];
+            const dot = h_to_p2_x * dx_side + h_to_p2_y * dy_side;
+            const dir = dot >= 0 ? 1 : -1;
+            const ux = ux_side * dir, uy = uy_side * dir;
+
+            const p1 = [H[0] + ux, H[1] + uy];
+            const p2 = [H[0] + ux + ux_alt, H[1] + uy + uy_alt];
+            const p3 = [H[0] + ux_alt, H[1] + uy_alt];
+            
+            const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+            poly.setAttribute("points", `${p1[0]},${p1[1]} ${p2[0]},${p2[1]} ${p3[0]},${p3[1]}`);
+            poly.setAttribute("class", "right-angle");
+            group.appendChild(poly);
+            const dot_el = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            dot_el.setAttribute("cx", H[0] + (ux + ux_alt)/2); dot_el.setAttribute("cy", H[1] + (uy + uy_alt)/2);
+            dot_el.setAttribute("r", 1.5); dot_el.setAttribute("class", "right-angle-dot");
+            group.appendChild(dot_el);
+            return group;
+        }
+
+        function getMidpoint(p1, p2) { return [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2]; }
+        function getBisectorPoint(A, B, C) {
+            const dAB = Math.hypot(B[0]-A[0], B[1]-A[1]);
+            const dAC = Math.hypot(C[0]-A[0], C[1]-A[1]);
+            const factor = dAB / (dAB + dAC);
+            return [B[0] + factor * (C[0] - B[0]), B[1] + factor * (C[1] - B[1])];
+        }
+        function getAltitudePoint(A, B, C) {
+            const x1 = B[0], y1 = B[1], x2 = C[0], y2 = C[1], x3 = A[0], y3 = A[1];
+            const k = ((y2-y1) * (x3-x1) - (x2-x1) * (y3-y1)) / (Math.pow(y2-y1, 2) + Math.pow(x2-x1, 2));
+            return [x3 - k * (y2-y1), y3 + k * (x2-x1)];
+        }
+
+        function selectElement(type) {
+            if (!currentTriangle) return;
+            currentElement = type;
+            document.querySelectorAll('.step2-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + type).classList.add('active');
+            
+            const layer = document.getElementById('drawings-layer');
+            layer.innerHTML = '';
+            resetSteps();
+            
+            const {A, B, C} = triangleData[currentTriangle].points;
+            preparedSteps = [];
+
+            if (type === 'median') {
+                const Ma = getMidpoint(B, C), Mb = getMidpoint(A, C), Mc = getMidpoint(A, B);
+                
+                preparedSteps.push(() => {
+                    layer.appendChild(createLine(A[0], A[1], Ma[0], Ma[1], 'median'));
+                    drawCongruenceMarkers(B, C, Ma, 1, layer);
+                });
+                preparedSteps.push(() => {
+                    layer.appendChild(createLine(B[0], B[1], Mb[0], Mb[1], 'median'));
+                    drawCongruenceMarkers(A, C, Mb, 2, layer);
+                });
+                preparedSteps.push(() => {
+                    layer.appendChild(createLine(C[0], C[1], Mc[0], Mc[1], 'median'));
+                    drawCongruenceMarkers(A, B, Mc, 3, layer);
+                });
+                
+                document.getElementById('info-text').innerText = infoTexts.median;
+            } else if (type === 'bisector') {
+                const Ba = getBisectorPoint(A, B, C), Bb = getBisectorPoint(B, A, C), Bc = getBisectorPoint(C, A, B);
+                
+                preparedSteps.push(() => {
+                    layer.appendChild(createLine(A[0], A[1], Ba[0], Ba[1], 'bisector'));
+                    drawAngleMarkers(A, B, C, "dot", layer);
+                });
+                preparedSteps.push(() => {
+                    layer.appendChild(createLine(B[0], B[1], Bb[0], Bb[1], 'bisector'));
+                    drawAngleMarkers(B, A, C, "double", layer);
+                });
+                preparedSteps.push(() => {
+                    layer.appendChild(createLine(C[0], C[1], Bc[0], Bc[1], 'bisector'));
+                    drawAngleMarkers(C, A, B, "triple", layer);
+                });
+                
+                document.getElementById('info-text').innerText = infoTexts.bisector;
+            } else if (type === 'altitude') {
+                const Ha = getAltitudePoint(A, B, C), Hb = getAltitudePoint(B, A, C), Hc = getAltitudePoint(C, A, B);
+                
+                preparedSteps.push(() => drawSingleAltitude(A, B, C, Ha, layer));
+                preparedSteps.push(() => drawSingleAltitude(B, A, C, Hb, layer));
+                preparedSteps.push(() => drawSingleAltitude(C, A, B, Hc, layer));
+                
+                document.getElementById('info-text').innerText = infoTexts.altitude;
+            }
+
+            // Enable first step button
+            document.getElementById('btn-step-1').disabled = false;
+        }
+
+        function drawNextStep(stepNum) {
+            if (stepNum !== currentStep + 1) return;
+            if (preparedSteps[currentStep]) {
+                preparedSteps[currentStep]();
+                document.getElementById('btn-step-' + stepNum).classList.add('active');
+                document.getElementById('btn-step-' + stepNum).disabled = true;
+                currentStep++;
+                
+                if (currentStep < 3) {
+                    document.getElementById('btn-step-' + (currentStep + 1)).disabled = false;
+                }
+            }
+        }
+
+        function drawCongruenceMarkers(P1, P2, M, count, layer) {
+            const segments = [ [P1, M], [M, P2] ];
+            const dx = P2[0] - P1[0], dy = P2[1] - P1[1];
+            const len = Math.sqrt(dx*dx + dy*dy);
+            const ux = dx/len, uy = dy/len;
+            const vx = -uy, vy = ux;
+            
+            segments.forEach(seg => {
+                const mid = getMidpoint(seg[0], seg[1]);
+                for (let i = 0; i < count; i++) {
+                    const offset = (i - (count-1)/2) * 5;
+                    const lineSize = 6;
+                    const c1 = [mid[0] + ux*offset - vx*lineSize, mid[1] + uy*offset - vy*lineSize];
+                    const c2 = [mid[0] + ux*offset + vx*lineSize, mid[1] + uy*offset + vy*lineSize];
+                    
+                    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                    line.setAttribute("x1", c1[0]); line.setAttribute("y1", c1[1]);
+                    line.setAttribute("x2", c2[0]); line.setAttribute("y2", c2[1]);
+                    line.setAttribute("class", "congruence-marker");
+                    layer.appendChild(line);
+                }
+            });
+        }
+
+        function drawAngleMarkers(V, P1, P2, style, layer) {
+            const r = 25;
+            const a1 = Math.atan2(P1[1]-V[1], P1[0]-V[0]);
+            const a2 = Math.atan2(P2[1]-V[1], P2[0]-V[0]);
+            let diff = a2 - a1;
+            while (diff < -Math.PI) diff += 2 * Math.PI;
+            while (diff > Math.PI) diff -= 2 * Math.PI;
+            
+            [0.25, 0.75].forEach(t => {
+                const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                const x1 = V[0] + r * Math.cos(a1 + (t-0.15)*diff);
+                const y1 = V[1] + r * Math.sin(a1 + (t-0.15)*diff);
+                const x2 = V[0] + r * Math.cos(a1 + (t+0.15)*diff);
+                const y2 = V[1] + r * Math.sin(a1 + (t+0.15)*diff);
+                path.setAttribute("d", `M ${x1} ${y1} A ${r} ${r} 0 0 ${diff > 0 ? 1 : 0} ${x2} ${y2}`);
+                path.setAttribute("class", "angle-marker bisector-style");
+                layer.appendChild(path);
+            });
+
+            const subAngles = [a1 + diff/4, a1 + 3*diff/4];
+            subAngles.forEach(ang => {
+                const pos = [V[0] + r * Math.cos(ang), V[1] + r * Math.sin(ang)];
+                if (style === "dot") {
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute("cx", pos[0]); circle.setAttribute("cy", pos[1]);
+                    circle.setAttribute("r", 2);
+                    circle.setAttribute("class", "angle-dot");
+                    layer.appendChild(circle);
+                } else {
+                    const count = style === "double" ? 2 : 3;
+                    for (let i = 0; i < count; i++) {
+                        const offset = (i - (count-1)/2) * 4;
+                        const lineSize = 4;
+                        const s = Math.sin(ang), c = Math.cos(ang);
+                        const p1 = [pos[0] + offset*(-s) - lineSize*c, pos[1] + offset*c - lineSize*s];
+                        const p2 = [pos[0] + offset*(-s) + lineSize*c, pos[1] + offset*c + lineSize*s];
+                        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                        line.setAttribute("x1", p1[0]); line.setAttribute("y1", p1[1]);
+                        line.setAttribute("x2", p2[0]); line.setAttribute("y2", p2[1]);
+                        line.setAttribute("class", "angle-marker bisector-style");
+                        layer.appendChild(line);
+                    }
+                }
+            });
+        }
+
+        function drawSingleAltitude(V, P1, P2, H, layer) {
+            const dist = (p1, p2) => Math.hypot(p1[0]-p2[0], p1[1]-p2[1]);
+            const isOutside = H[0] < Math.min(P1[0], P2[0]) - 1 || H[0] > Math.max(P1[0], P2[0]) + 1 ||
+                              H[1] < Math.min(P1[1], P2[1]) - 1 || H[1] > Math.max(P1[1], P2[1]) + 1;
+            if (isOutside) {
+                const target = dist(H, P1) < dist(H, P2) ? P1 : P2;
+                layer.appendChild(createLine(target[0], target[1], H[0], H[1], '', true));
+            }
+            if (dist(H, V) > 2) {
+                layer.appendChild(createLine(V[0], V[1], H[0], H[1], 'altitude'));
+                layer.appendChild(createRightAngle(H, V, P1, P2));
+            }
+        }
+
+        // Folding Simulation Logic
+        let foldingMode = null;
+        const mainTri = { A: [150, 50], B: [50, 250], C: [350, 250] };
+
+        function setFoldingMode(mode) {
+            foldingMode = mode;
+            document.querySelectorAll('#btn-fold-bisector, #btn-fold-median, #btn-fold-altitude').forEach(b => b.classList.remove('active'));
+            const btn = document.getElementById(`btn-fold-${mode}`);
+            if (btn) btn.classList.add('active');
+            
+            const slider = document.getElementById('folding-slider');
+            slider.value = 0;
+            updateFolding(0);
+        }
+
+        function updateFolding(val) {
+            const movingPart = document.getElementById('moving-part');
+            const staticPart = document.getElementById('static-part-fold');
+            const crease = document.getElementById('crease');
+            const msg = document.getElementById('folding-msg');
+            const A = mainTri.A, B = mainTri.B, C = mainTri.C;
+            const t = val / 100;
+
+            if (!foldingMode) {
+                staticPart.setAttribute('points', `${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}`);
+                movingPart.setAttribute('points', "");
+                crease.style.display = 'none';
+                return;
+            }
+
+            if (foldingMode === 'altitude') {
+                // Rule: Base folds onto itself such that crease passes through top vertex A.
+                const H = [A[0], B[1]]; // [150, 250]
+                crease.setAttribute('x1', A[0]); crease.setAttribute('y1', A[1]);
+                crease.setAttribute('x2', H[0]); crease.setAttribute('y2', H[1]);
+                crease.setAttribute('stroke', '#00ff00'); // Thin green line
+                crease.style.display = t > 0.01 ? 'block' : 'none';
+
+                const B_target = [2 * H[0] - B[0], B[1]]; // [250, 250]
+                const Bt_x = B[0] + (B_target[0] - B[0]) * t;
+                const Bt_y = B[1];
+
+                // Partition: A and H are on the crease. B is to the left. C is to the right.
+                movingPart.setAttribute('points', `${A[0]},${A[1]} ${Bt_x},${Bt_y} ${H[0]},${H[1]}`);
+                staticPart.setAttribute('points', `${A[0]},${A[1]} ${H[0]},${H[1]} ${C[0]},${C[1]}`);
+                msg.textContent = "Yüksekliği bulmak için tabanı kendi üzerine öyle katlayın ki katlama izi karşı köşeden geçsin.";
+            } 
+            else if (foldingMode === 'bisector') {
+                // Rule: One side folds onto adjacent side. Crease bisects angle A.
+                const dAB = Math.hypot(B[0]-A[0], B[1]-A[1]);
+                const dAC = Math.hypot(C[0]-A[0], C[1]-A[1]);
+                const ratio = dAB / (dAB + dAC);
+                const D = [B[0] + (C[0]-B[0]) * ratio, B[1] + (C[1]-B[1]) * ratio];
+
+                crease.setAttribute('x1', A[0]); crease.setAttribute('y1', A[1]);
+                crease.setAttribute('x2', D[0]); crease.setAttribute('y2', D[1]);
+                crease.setAttribute('stroke', '#00ff00'); // Thin green line
+                crease.style.display = t > 0.01 ? 'block' : 'none';
+
+                const nx = D[1] - A[1], ny = -(D[0] - A[0]);
+                const len = Math.hypot(nx, ny);
+                const nux = nx/len, nuy = ny/len;
+                const distB = (B[0]-A[0])*nux + (B[1]-A[1])*nuy;
+                const B_target = [B[0] - 2*distB*nux, B[1] - 2*distB*nuy];
+
+                const Bt_x = B[0] + (B_target[0] - B[0]) * t;
+                const Bt_y = B[1] + (B_target[1] - B[1]) * t;
+
+                movingPart.setAttribute('points', `${A[0]},${A[1]} ${Bt_x},${Bt_y} ${D[0]},${D[1]}`);
+                staticPart.setAttribute('points', `${A[0]},${A[1]} ${D[0]},${D[1]} ${C[0]},${C[1]}`);
+                msg.textContent = "Açıortay bulmak için üçgenin bir kenarını diğer kenarının üzerine katlayın.";
+            } 
+            else if (foldingMode === 'median') {
+                // Rule: Two vertices of a side overlap. B folds onto C.
+                const mx = (B[0] + C[0]) / 2; // 200
+                crease.setAttribute('x1', mx); crease.setAttribute('y1', 30); 
+                crease.setAttribute('x2', mx); crease.setAttribute('y2', 270);
+                crease.setAttribute('stroke', '#00ff00'); // Thin green line
+                crease.style.display = t > 0.01 ? 'block' : 'none';
+
+                // Intersection P_AC: At x=200, y=100 for our scalene triangle
+                const P_AC = [mx, 100];
+                const H = [mx, 250];
+
+                const reflect = (p) => [2 * mx - p[0], p[1]];
+
+                const Bt = [B[0] + (reflect(B)[0] - B[0]) * t, B[1]];
+                const At = [A[0] + (reflect(A)[0] - A[0]) * t, A[1]];
+
+                // Moving part: Points B and A reflect. P_AC and H are on crease.
+                movingPart.setAttribute('points', `${Bt[0]},${Bt[1]} ${At[0]},${At[1]} ${P_AC[0]},${P_AC[1]} ${H[0]},${H[1]}`);
+                // Static part: Only points to the right of the crease. A is NOT included.
+                staticPart.setAttribute('points', `${P_AC[0]},${P_AC[1]} ${C[0]},${C[1]} ${H[0]},${H[1]}`);
+                
+                msg.textContent = "Kenarortay bulmak için köşeyi diğer köşenin tam üzerine katlayın. Oluşan dikey katlama izi, tabanın orta noktasını verir.";
+            }
+        }
+        updateFolding(0);
+    </script>
+</body>
+</html>
